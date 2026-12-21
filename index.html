@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recall is a simple flashcard study space for active recall.">
+<title>ddx reCall — Flashcard Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header class="header">
+<a class="brand" href="./">
+    <span class="brand-icon" aria-hidden="true">R</span>
+    ddx reCall
+    <span class="brand-sub">Study studio</span>
+</a>
+    <button class="button subtle" id="theme" type="button" aria-label="Switch colour theme">Light mode</button>
+  </header>
+  <div class="layout">
+    <aside aria-label="Your decks" class="sidebar">
+      <div class="side-heading"><h2>My decks</h2><button class="button icon-button" id="new-deck" type="button" aria-label="Create deck">+</button></div>
+      <div id="decks" class="decks"></div>
+      <p class="storage-note">Decks and study progress are saved in this browser.</p>
+    </aside>
+    <main>
+      <div class="deck-heading">
+        <div><p class="eyebrow">FLASHCARDS</p><h1 id="deck-title">Choose a deck</h1><p id="deck-meta" class="muted"></p></div>
+        <div class="actions"><button class="button subtle" id="manage" type="button">Manage cards</button><button class="button primary" id="add-card" type="button">+ Add card</button></div>
+      </div>
+      <section class="study" id="study" aria-label="Study session">
+        <div class="study-top"><p id="progress-label">Card 1 of 1</p><button id="shuffle" class="button subtle" type="button">Shuffle</button></div>
+        <div class="progress-track" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div>
+        <button type="button" class="flashcard" id="flashcard" aria-label="Show answer">
+          <span id="card-side" class="side-tag">QUESTION</span>
+          <span id="card-text" class="card-text"></span>
+          <span class="flip-hint" id="flip-hint">Click to reveal answer <kbd>Space</kbd></span>
+        </button>
+        <div id="answer-controls" class="answer-controls" hidden>
+          <button id="again" type="button" class="button again">↻ Study again</button>
+          <button id="know" type="button" class="button known">✓ I know this</button>
+        </div>
+        <div class="navigation">
+          <button class="button subtle" id="prev" type="button">← Previous</button>
+          <button class="button subtle" id="flip" type="button">Reveal answer</button>
+          <button class="button subtle" id="next" type="button">Next →</button>
+        </div>
+      </section>
+      <section id="summary" class="summary" hidden>
+        <p class="eyebrow">SESSION COMPLETE</p><h2>Well done!</h2>
+        <p id="summary-text"></p>
+        <div class="actions"><button class="button primary" id="review" type="button">Review missed cards</button><button class="button subtle" id="restart" type="button">Start over</button></div>
+      </section>
+      <section id="empty" class="summary" hidden>
+        <h2>No cards to study yet</h2><p>Add a question and answer to your deck to get started.</p><button class="button primary" id="empty-add" type="button">Add first card</button>
+      </section>
+      <section class="stats" aria-label="Study statistics">
+        <div><span class="stat-label">Known</span><strong id="known-count">0</strong></div>
+        <div><span class="stat-label">Review again</span><strong id="missed-count">0</strong></div>
+        <div><span class="stat-label">Not rated</span><strong id="remaining-count">0</strong></div>
+      </section>
+      <section id="library" class="library" hidden>
+        <div class="side-heading"><h2>Cards in this deck</h2><button class="button danger" id="delete-deck" type="button">Delete deck</button></div>
+        <div id="card-list"></div>
+      </section>
+      <p id="status" role="status" class="status"></p>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="editor-form">
+      <div class="side-heading"><h2 id="editor-title"></h2><button type="button" class="button icon-button" id="close-editor" aria-label="Close">×</button></div>
+      <div id="deck-fields"><label for="deck-name">Deck name</label><input id="deck-name" maxlength="70"></div>
+      <div id="card-fields"><label for="question">Question</label><textarea id="question" rows="3" maxlength="2000"></textarea><label for="answer">Answer</label><textarea id="answer" rows="4" maxlength="4000"></textarea></div>
+      <div class="actions dialog-actions"><button type="button" class="button subtle" id="cancel">Cancel</button><button class="button primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <noscript>This website requires JavaScript to study and manage flashcards.</noscript>
+</body>
+</html>
