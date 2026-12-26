@@ -1,7 +1,7 @@
-// ddx reCall: 400 starter flashcards and browser storage.
+// ddx reCall: 900 starter flashcards and browser storage.
 // This replaces js/storage.js. No other JavaScript files need to change.
 const KEY = "recall-study-v1"; // Keep the same key to preserve saved data.
-const STARTER_VERSION = 2;
+const STARTER_VERSION = 3;
 
 export function uid() {
   return globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -427,6 +427,2026 @@ const STARTER_CARDS = {
   ]
 };
 
+// 500 additional practice cards; separate decks protect existing sessions.
+const PRACTICE_CARDS = {
+  "C Programming — Practice Set 2": [
+    [
+      "What does an uninitialized automatic int contain before assignment?",
+      "An indeterminate value; reading it can cause undefined behavior."
+    ],
+    [
+      "Which storage duration applies to ordinary local variables?",
+      "Automatic storage duration; their lifetime normally ends when the block exits."
+    ],
+    [
+      "What is the initial value of an uninitialized static int?",
+      "Zero."
+    ],
+    [
+      "What does a static local variable do across function calls?",
+      "Retains its value for the program's lifetime while remaining scoped to its block."
+    ],
+    [
+      "What does extern int total; declare?",
+      "An int object with linkage, normally defined elsewhere; this declaration alone does not allocate storage."
+    ],
+    [
+      "What does unsigned arithmetic do when its result exceeds the representable range?",
+      "Wraps modulo 2^N, where N is the number of value bits."
+    ],
+    [
+      "What happens on signed integer overflow in C?",
+      "Undefined behavior; do not rely on wraparound."
+    ],
+    [
+      "What is the result of (double)5 / 2?",
+      "2.5, because the int operand is converted to double."
+    ],
+    [
+      "Why use size_t for array sizes and counts returned by sizeof?",
+      "It is the unsigned integer type used to represent object sizes."
+    ],
+    [
+      "Which printf specifier prints a size_t value?",
+      "%zu."
+    ],
+    [
+      "Which scanf specifier reads a double?",
+      "%lf with a pointer to double; %f in scanf expects float *."
+    ],
+    [
+      "What does printf(\"%.2f\", 3.14159) print?",
+      "3.14."
+    ],
+    [
+      "Why prefer fgets to an unbounded %s conversion?",
+      "fgets limits the number of bytes read to the buffer capacity minus one and adds a terminator on success."
+    ],
+    [
+      "How can scanf read at most 19 characters into char name[20]?",
+      "scanf(\"%19s\", name); check the return value."
+    ],
+    [
+      "How can you inspect whether two C strings contain the same text?",
+      "strcmp(a,b) == 0, provided both strings are valid and terminated."
+    ],
+    [
+      "Why is char s[3] = \"cat\"; not a valid null-terminated string?",
+      "It stores the three letters with no space for the terminating null character."
+    ],
+    [
+      "What does strchr(s, 'x') return if x is not found?",
+      "NULL."
+    ],
+    [
+      "What is short-circuit evaluation in a && b?",
+      "b is evaluated only if a is nonzero."
+    ],
+    [
+      "Why is if (p && *p == 7) safer than if (*p == 7 && p)?",
+      "It tests p for null before dereferencing it; p must also be valid if non-null."
+    ],
+    [
+      "What does the ternary operator x > y ? x : y return?",
+      "The greater value of x and y (either if equal)."
+    ],
+    [
+      "What does break do in a nested loop?",
+      "Exits only the nearest enclosing loop or switch."
+    ],
+    [
+      "Why should each loop have a valid termination condition?",
+      "To avoid unintended infinite loops and out-of-range operations."
+    ],
+    [
+      "How do you initialize every element of int a[8] to zero?",
+      "int a[8] = {0};"
+    ],
+    [
+      "How do you calculate the number of elements of a real array a in its declaring scope?",
+      "sizeof a / sizeof a[0]; this does not work when a is a pointer."
+    ],
+    [
+      "What happens to an array parameter declared int a[] in a function?",
+      "It is adjusted to int *a; pass the length separately."
+    ],
+    [
+      "How are C multidimensional arrays laid out?",
+      "In row-major order, with the last index varying fastest in memory."
+    ],
+    [
+      "What is a one-past-the-end pointer allowed to do?",
+      "It may be formed and compared within its array, but must not be dereferenced."
+    ],
+    [
+      "What is the effect of p++ for an int pointer within an array?",
+      "Advances p to the next int element, not merely the next byte."
+    ],
+    [
+      "Why must a pointer be initialized before dereferencing?",
+      "It must designate a valid live object of a suitable type."
+    ],
+    [
+      "What is a dangling pointer?",
+      "A pointer referring to storage whose lifetime has ended."
+    ],
+    [
+      "Why should free(p) be called only for valid allocated pointers (or NULL)?",
+      "Freeing invalid, interior, or already freed pointers causes undefined behavior."
+    ],
+    [
+      "How does calloc differ from malloc?",
+      "calloc allocates space for an array and initializes all bits of the allocation to zero."
+    ],
+    [
+      "Why use a temporary pointer with realloc?",
+      "On failure realloc returns NULL while the old allocation remains valid; a temporary prevents losing its address."
+    ],
+    [
+      "What is a flexible array member?",
+      "A final incomplete array member in a struct, used with separately allocated extra storage."
+    ],
+    [
+      "What is a union?",
+      "A type whose members overlap in storage; its size is sufficient for its largest member plus any padding."
+    ],
+    [
+      "What is the purpose of typedef?",
+      "Creates an alias for an existing type."
+    ],
+    [
+      "What is enum useful for?",
+      "Defining named integer constants for a related set of values."
+    ],
+    [
+      "What does const int *p prohibit?",
+      "Modifying the pointed-to int through p; p itself may be reassigned."
+    ],
+    [
+      "What does int *const p prohibit?",
+      "Reassigning p; the pointed-to int can be changed if it is modifiable."
+    ],
+    [
+      "What is the purpose of a header guard?",
+      "Prevents repeated inclusion of a header within a translation unit."
+    ],
+    [
+      "Why parenthesize macro parameters and the expansion, such as #define SQUARE(x) ((x)*(x))?",
+      "Prevents unintended operator-precedence effects; avoid side-effecting arguments because they may be evaluated twice."
+    ],
+    [
+      "What is the difference between compiling and linking?",
+      "Compilation translates each source file; linking resolves external references and combines object files/libraries."
+    ],
+    [
+      "What does fclose return when successful?",
+      "Zero; it returns EOF on error."
+    ],
+    [
+      "Why check fopen before reading a file?",
+      "It returns NULL if opening fails."
+    ],
+    [
+      "What is the usual effect of opening a file with mode \"a\"?",
+      "Opens or creates a file for writing at the end."
+    ],
+    [
+      "What integer does this C loop leave in sum? int sum=0; for(int i=1;i<=4;i++) sum+=i;",
+      "10; it accumulates integers from 1 through 4."
+    ],
+    [
+      "What integer does this C loop leave in sum? int sum=0; for(int i=1;i<=6;i++) sum+=i;",
+      "21; it accumulates integers from 1 through 6."
+    ],
+    [
+      "What integer does this C loop leave in sum? int sum=0; for(int i=1;i<=8;i++) sum+=i;",
+      "36; it accumulates integers from 1 through 8."
+    ],
+    [
+      "What is count after int count=0; for(int i=0;i<5;i++) { if(i%2==0) count++; }?",
+      "3; the loop counts the even integers including zero."
+    ],
+    [
+      "What is count after int count=0; for(int i=0;i<8;i++) { if(i%2==0) count++; }?",
+      "4; the loop counts the even integers including zero."
+    ],
+    [
+      "What is count after int count=0; for(int i=0;i<11;i++) { if(i%2==0) count++; }?",
+      "6; the loop counts the even integers including zero."
+    ],
+    [
+      "What are the decimal values of 13 & 6, 13 | 6, and 13 ^ 6 in C?",
+      "4, 15, and 11, respectively (bitwise AND, OR and XOR)."
+    ],
+    [
+      "What are the decimal values of 9 & 3, 9 | 3, and 9 ^ 3 in C?",
+      "1, 11, and 10, respectively (bitwise AND, OR and XOR)."
+    ],
+    [
+      "What are the decimal values of 12 & 10, 12 | 10, and 12 ^ 10 in C?",
+      "8, 14, and 6, respectively (bitwise AND, OR and XOR)."
+    ],
+    [
+      "What is the result of 3u << 2 in C?",
+      "12; shifting left by 2 positions multiplies this small unsigned value by 4."
+    ],
+    [
+      "What is the result of 5u << 3 in C?",
+      "40; shifting left by 3 positions multiplies this small unsigned value by 8."
+    ],
+    [
+      "What is the result of 7u << 1 in C?",
+      "14; shifting left by 1 positions multiplies this small unsigned value by 2."
+    ],
+    [
+      "Given int a[]={6,12,18}; int *p=a; what is *(p+1)?",
+      "12; the pointer expression accesses a[1]."
+    ],
+    [
+      "Given int a[]={3,8,21}; int *p=a; what is *(p+2)?",
+      "21; the pointer expression accesses a[2]."
+    ],
+    [
+      "Given int a[]={7,4,5}; int *p=a; what is *(p+0)?",
+      "7; the pointer expression accesses a[0]."
+    ],
+    [
+      "Given int x=3, y=7; int t=x; x=y; y=t; what are x and y?",
+      "x=7, y=3; t temporarily stores the initial x."
+    ],
+    [
+      "Given int x=8, y=2; int t=x; x=y; y=t; what are x and y?",
+      "x=2, y=8; t temporarily stores the initial x."
+    ],
+    [
+      "Given int x=11, y=11; int t=x; x=y; y=t; what are x and y?",
+      "x=11, y=11; t temporarily stores the initial x."
+    ],
+    [
+      "Given int fact(int n) { return n<=1 ? 1 : n*fact(n-1); } what is fact(3)?",
+      "6; the function computes factorial."
+    ],
+    [
+      "Given int fact(int n) { return n<=1 ? 1 : n*fact(n-1); } what is fact(5)?",
+      "120; the function computes factorial."
+    ],
+    [
+      "Given int fact(int n) { return n<=1 ? 1 : n*fact(n-1); } what is fact(7)?",
+      "5040; the function computes factorial."
+    ],
+    [
+      "What does printf(\"%04d\", 3); print?",
+      "0003; field width 4, padded with leading zeros."
+    ],
+    [
+      "What does printf(\"%04d\", 5); print?",
+      "0005; field width 4, padded with leading zeros."
+    ],
+    [
+      "What does printf(\"%04d\", 9); print?",
+      "0009; field width 4, padded with leading zeros."
+    ],
+    [
+      "What is x after int x=2; int *p=&x; *p+=3;",
+      "5; modifying *p changes x."
+    ],
+    [
+      "What is x after int x=4; int *p=&x; *p+=3;",
+      "7; modifying *p changes x."
+    ],
+    [
+      "What is x after int x=9; int *p=&x; *p+=3;",
+      "12; modifying *p changes x."
+    ],
+    [
+      "What does int s=0; for(int i=0;i<5;i++) { if(i==2) break; s+=i; } leave in s?",
+      "1; values 0 through 1 are added before break."
+    ],
+    [
+      "What does int s=0; for(int i=0;i<7;i++) { if(i==4) break; s+=i; } leave in s?",
+      "6; values 0 through 3 are added before break."
+    ],
+    [
+      "What does int s=0; for(int i=0;i<9;i++) { if(i==6) break; s+=i; } leave in s?",
+      "15; values 0 through 5 are added before break."
+    ]
+  ],
+  "Differential Equations — Practice Set 2": [
+    [
+      "What are the order and degree of (y''')² + y' = x?",
+      "Order 3, degree 2."
+    ],
+    [
+      "Why is the degree of sin(y'') + y = 0 undefined?",
+      "The equation is not polynomial in its derivatives."
+    ],
+    [
+      "Is x y'' + (1+x²)y' − 4y = cos x linear?",
+      "Yes; coefficients depend only on x, and all y terms are linear."
+    ],
+    [
+      "Is y y'' + y' = 0 linear?",
+      "No; the coefficient of y'' depends on y."
+    ],
+    [
+      "Is y'' + sin(x)y = 0 homogeneous and linear?",
+      "Yes, on any interval where the coefficients are defined."
+    ],
+    [
+      "Form a DE for y = A x + B by eliminating both constants.",
+      "Differentiate twice: y'' = 0."
+    ],
+    [
+      "Form a DE for y = A cos x + B sin x.",
+      "Differentiate twice: y'' + y = 0."
+    ],
+    [
+      "Verify whether y = x² solves x y' − 2y = 0.",
+      "y' = 2x, so x(2x) − 2x² = 0."
+    ],
+    [
+      "Why check equilibrium solutions before dividing by g(y) in a separable equation?",
+      "Dividing by g(y) can discard constant solutions for which g(y)=0."
+    ],
+    [
+      "Solve y' = y² for nonzero y.",
+      "−1/y = x + C, so y = −1/(x+C), on intervals avoiding the pole. y=0 is also a solution."
+    ],
+    [
+      "Solve y' = (1+y²) cos x.",
+      "arctan y = sin x + C, or y = tan(sin x+C) on intervals where defined."
+    ],
+    [
+      "Solve y' = e^(x−y).",
+      "e^y = e^x + C; y = ln(e^x+C) wherever the argument is positive."
+    ],
+    [
+      "What condition guarantees local existence and uniqueness for y'=f(x,y) near initial data?",
+      "For example, continuity of f and ∂f/∂y in a neighborhood of the initial point."
+    ],
+    [
+      "What is a direction field?",
+      "A plot of small slopes f(x,y) showing the local direction of solution curves."
+    ],
+    [
+      "How do you recognize an autonomous first-order equation?",
+      "It has the form y'=f(y), with no explicit x dependence."
+    ],
+    [
+      "For y'=y(1−y), what are the equilibrium solutions?",
+      "y=0 and y=1."
+    ],
+    [
+      "For y'=−3(y−2), is y=2 stable?",
+      "Asymptotically stable: nearby solutions approach 2 as x increases."
+    ],
+    [
+      "Write the standard exponential growth/decay model and solution.",
+      "y'=ky gives y=y₀e^(kt); k>0 gives growth, k<0 decay."
+    ],
+    [
+      "What does the carrying capacity K represent in y'=ry(1−y/K)?",
+      "The positive equilibrium population limiting growth for typical positive initial data and r>0."
+    ],
+    [
+      "How is a first-order equation a(x)y'+b(x)y=c(x) normalized?",
+      "Divide by a(x) on an interval where a(x) is nonzero."
+    ],
+    [
+      "Why multiply a linear ODE by its integrating factor?",
+      "It combines μy'+μPy into the derivative (μy)'."
+    ],
+    [
+      "Solve y'+(1/x)y=2, for x>0.",
+      "μ=x; (xy)'=2x, so y=x+C/x."
+    ],
+    [
+      "Find an implicit solution of (2xy+1)dx+x²dy=0.",
+      "Integrate M with respect to x: x²y+x=C."
+    ],
+    [
+      "Is (y+2x)dx+(x+3y²)dy=0 exact?",
+      "Yes; M_y=N_x=1. Potential xy+x²+y³=C."
+    ],
+    [
+      "What is a homogeneous first-order equation in slope form?",
+      "y'=F(y/x), often solved using y=vx for x≠0."
+    ],
+    [
+      "Under y=vx, what is y'?",
+      "v+xv'."
+    ],
+    [
+      "How do you test a trial particular solution of a nonhomogeneous linear DE?",
+      "Differentiate it, substitute into the full equation, then match the forcing term."
+    ],
+    [
+      "When does undetermined coefficients need an extra factor of x in a trial solution?",
+      "When a trial term overlaps a homogeneous solution; multiply by x to the required root multiplicity."
+    ],
+    [
+      "What is the condition for using the method of characteristic roots?",
+      "A linear homogeneous ODE with constant coefficients."
+    ],
+    [
+      "What is Abel's identity for y''+P(x)y'+Q(x)y=0?",
+      "W(x)=C exp(−∫P(x)dx) on an interval of continuous coefficients."
+    ],
+    [
+      "What does a zero Wronskian everywhere imply for two solutions of the same linear homogeneous second-order ODE with continuous normalized coefficients?",
+      "They are linearly dependent on the interval."
+    ],
+    [
+      "What is the natural logarithm antiderivative of 1/x on x≠0?",
+      "ln|x|+C."
+    ],
+    [
+      "What does the Laplace transform of y'(t) equal?",
+      "sY(s)−y(0), assuming the transform exists."
+    ],
+    [
+      "What is the Laplace transform of e^(at)?",
+      "1/(s−a), for real s>a."
+    ],
+    [
+      "What is the Laplace transform of 1 for s>0?",
+      "1/s."
+    ],
+    [
+      "Solve y′=2xy with y(0)=3.",
+      "Separate: ln|y|=2x²/2+C. Thus y=3 exp(1x²)."
+    ],
+    [
+      "Solve y′=3xy with y(0)=2.",
+      "Separate: ln|y|=3x²/2+C. Thus y=2 exp(1.5x²)."
+    ],
+    [
+      "Solve y′=4xy with y(0)=5.",
+      "Separate: ln|y|=4x²/2+C. Thus y=5 exp(2x²)."
+    ],
+    [
+      "Solve y′=5xy with y(0)=4.",
+      "Separate: ln|y|=5x²/2+C. Thus y=4 exp(2.5x²)."
+    ],
+    [
+      "Solve y′+2y=8, y(0)=1.",
+      "Equilibrium=4; y=4 − 3e^(−2x)."
+    ],
+    [
+      "Solve y′+3y=12, y(0)=7.",
+      "Equilibrium=4; y=4 + 3e^(−3x)."
+    ],
+    [
+      "Solve y′+4y=12, y(0)=2.",
+      "Equilibrium=3; y=3 − 1e^(−4x)."
+    ],
+    [
+      "Solve y′+5y=10, y(0)=6.",
+      "Equilibrium=2; y=2 + 4e^(−5x)."
+    ],
+    [
+      "Solve y′+(2/x)y=6x, x>0.",
+      "Integrating factor x^2; (x^2y)′=6x^3. Hence y=3/2x²+C/x^2."
+    ],
+    [
+      "Solve y′+(3/x)y=8x, x>0.",
+      "Integrating factor x^3; (x^3y)′=8x^4. Hence y=8/5x²+C/x^3."
+    ],
+    [
+      "Solve y′+(4/x)y=10x, x>0.",
+      "Integrating factor x^4; (x^4y)′=10x^5. Hence y=5/3x²+C/x^4."
+    ],
+    [
+      "Solve y′+(5/x)y=12x, x>0.",
+      "Integrating factor x^5; (x^5y)′=12x^6. Hence y=12/7x²+C/x^5."
+    ],
+    [
+      "Solve y″ − 4y′ + 3y=0.",
+      "Roots 1, 3. General solution y=C₁e^(1x)+C₂e^(3x)."
+    ],
+    [
+      "Solve y″ − 6y′ + 8y=0.",
+      "Roots 2, 4. General solution y=C₁e^(2x)+C₂e^(4x)."
+    ],
+    [
+      "Solve y″ + 5y′ + 4y=0.",
+      "Roots -1, -4. General solution y=C₁e^(-1x)+C₂e^(-4x)."
+    ],
+    [
+      "Solve y″ − 1y′ − 6y=0.",
+      "Roots -2, 3. General solution y=C₁e^(-2x)+C₂e^(3x)."
+    ],
+    [
+      "Find the general solution of y″ + 6y′+9y=0.",
+      "Repeated root r=-3. y=(C₁+C₂x)e^(-3x)."
+    ],
+    [
+      "Find the general solution of y″ + 4y′+4y=0.",
+      "Repeated root r=-2. y=(C₁+C₂x)e^(-2x)."
+    ],
+    [
+      "Find the general solution of y″ − 2y′+1y=0.",
+      "Repeated root r=1. y=(C₁+C₂x)e^(1x)."
+    ],
+    [
+      "Find the general solution of y″ − 6y′+9y=0.",
+      "Repeated root r=3. y=(C₁+C₂x)e^(3x)."
+    ],
+    [
+      "Solve y″ + 2y′+5y=0 using complex roots.",
+      "Roots -1±2i; y=e^(-1x)[C₁cos(2x)+C₂sin(2x)]."
+    ],
+    [
+      "Solve y″ − 2y′+5y=0 using complex roots.",
+      "Roots 1±2i; y=e^(1x)[C₁cos(2x)+C₂sin(2x)]."
+    ],
+    [
+      "Solve y″ + 4y′+13y=0 using complex roots.",
+      "Roots -2±3i; y=e^(-2x)[C₁cos(3x)+C₂sin(3x)]."
+    ],
+    [
+      "Solve y″ − 4y′+5y=0 using complex roots.",
+      "Roots 2±1i; y=e^(2x)[C₁cos(1x)+C₂sin(1x)]."
+    ],
+    [
+      "Find an implicit solution of (4xy+1)dx+(2x²+2y)dy=0.",
+      "Exact: M_y=N_x=4x; potential 2x²y+x+y²=C."
+    ],
+    [
+      "Find an implicit solution of (6xy+1)dx+(3x²+2y)dy=0.",
+      "Exact: M_y=N_x=6x; potential 3x²y+x+y²=C."
+    ],
+    [
+      "Find an implicit solution of (8xy+1)dx+(4x²+2y)dy=0.",
+      "Exact: M_y=N_x=8x; potential 4x²y+x+y²=C."
+    ],
+    [
+      "Find an implicit solution of (10xy+1)dx+(5x²+2y)dy=0.",
+      "Exact: M_y=N_x=10x; potential 5x²y+x+y²=C."
+    ],
+    [
+      "Use Euler’s method once for y′=x−y, starting at (0,2), h=0.1.",
+      "y₁=2+0.1(0−2)=1.8, at x=0.1."
+    ],
+    [
+      "Use Euler’s method once for y′=x−y, starting at (1,1), h=0.2.",
+      "y₁=1+0.2(1−1)=1, at x=1.2."
+    ],
+    [
+      "Use Euler’s method once for y′=x−y, starting at (2,3), h=0.1.",
+      "y₁=3+0.1(2−3)=2.9, at x=2.1."
+    ],
+    [
+      "Use Euler’s method once for y′=x−y, starting at (1,4), h=0.25.",
+      "y₁=4+0.25(1−4)=3.25, at x=1.25."
+    ],
+    [
+      "Find one particular solution of y″+2y=8.",
+      "Try constant y_p: 2y_p=8; y_p=4."
+    ],
+    [
+      "Find one particular solution of y″+3y=9.",
+      "Try constant y_p: 3y_p=9; y_p=3."
+    ],
+    [
+      "Find one particular solution of y″+4y=20.",
+      "Try constant y_p: 4y_p=20; y_p=5."
+    ],
+    [
+      "Find one particular solution of y″+5y=15.",
+      "Try constant y_p: 5y_p=15; y_p=3."
+    ],
+    [
+      "Calculate W(e^(1x),e^(4x)).",
+      "W=y₁y₂′−y₁′y₂=(4−(1))e^(5x)=3e^(5x)."
+    ],
+    [
+      "Calculate W(e^(2x),e^(5x)).",
+      "W=y₁y₂′−y₁′y₂=(5−(2))e^(7x)=3e^(7x)."
+    ],
+    [
+      "Calculate W(e^(-1x),e^(2x)).",
+      "W=y₁y₂′−y₁′y₂=(2−(-1))e^(1x)=3e^(1x)."
+    ],
+    [
+      "Calculate W(e^(-2x),e^(-1x)).",
+      "W=y₁y₂′−y₁′y₂=(-1−(-2))e^(-3x)=1e^(-3x)."
+    ]
+  ],
+  "Discrete Structures — Practice Set 2": [
+    [
+      "What is the logical equivalence of p → q using OR and NOT?",
+      "¬p ∨ q."
+    ],
+    [
+      "Is (p → q) equivalent to (q → p)?",
+      "Not generally; the converse can differ in truth value."
+    ],
+    [
+      "When is the exclusive OR p ⊕ q true?",
+      "Exactly one of p and q is true."
+    ],
+    [
+      "Simplify ¬(¬p).",
+      "p, by double negation."
+    ],
+    [
+      "Simplify p ∨ (p ∧ q).",
+      "p, by absorption."
+    ],
+    [
+      "What is the distributive law for p ∧ (q ∨ r)?",
+      "(p ∧ q) ∨ (p ∧ r)."
+    ],
+    [
+      "Negate ∃x (P(x) ∧ Q(x)).",
+      "∀x (¬P(x) ∨ ¬Q(x))."
+    ],
+    [
+      "Does ∀x ∃y P(x,y) imply ∃y ∀x P(x,y)?",
+      "Not necessarily; the first allows a different y for each x."
+    ],
+    [
+      "What is a counterexample?",
+      "A single case where a universal claim fails, which disproves that claim."
+    ],
+    [
+      "What is the fallacy of affirming the consequent?",
+      "Inferring p from p→q and q; the inference is not valid in general."
+    ],
+    [
+      "What is the fallacy of denying the antecedent?",
+      "Inferring ¬q from p→q and ¬p; the inference is not valid in general."
+    ],
+    [
+      "What is hypothetical syllogism?",
+      "From p→q and q→r, infer p→r."
+    ],
+    [
+      "What is a proof by contradiction?",
+      "Assume the negation of the claim and derive a contradiction."
+    ],
+    [
+      "What is proof by contraposition?",
+      "To establish p→q, prove ¬q→¬p."
+    ],
+    [
+      "What is the difference between ∅ and {∅}?",
+      "∅ has zero elements; {∅} has one element, the empty set."
+    ],
+    [
+      "What is a proper subset?",
+      "A subset that is not equal to the whole set."
+    ],
+    [
+      "What is set symmetric difference A △ B?",
+      "(A\\B) ∪ (B\\A), elements belonging to exactly one of the sets."
+    ],
+    [
+      "If A⊆B, what is A∩B?",
+      "A."
+    ],
+    [
+      "What is the cardinality formula for A∪B?",
+      "|A|+|B|−|A∩B|."
+    ],
+    [
+      "What is a disjoint family of sets?",
+      "A collection in which any two distinct members have empty intersection."
+    ],
+    [
+      "What does g∘f mean?",
+      "Apply f first and then g: (g∘f)(x)=g(f(x))."
+    ],
+    [
+      "When does a function possess an inverse on its entire codomain?",
+      "When it is bijective."
+    ],
+    [
+      "What is an equivalence class [a] of a relation R?",
+      "All elements x such that xRa, for an equivalence relation R."
+    ],
+    [
+      "How do equivalence classes partition a set?",
+      "They are nonempty, mutually disjoint, and their union is the set."
+    ],
+    [
+      "What is a Hasse diagram?",
+      "A diagram of a finite partial order using cover relations and omitting reflexive/transitive edges."
+    ],
+    [
+      "What is a maximal element in a partially ordered set?",
+      "An element with no strictly larger element in the set; it need not be greater than all others."
+    ],
+    [
+      "What is a greatest element?",
+      "An element greater than or equal to every element in the partially ordered set."
+    ],
+    [
+      "What is a recurrence relation?",
+      "An equation defining sequence terms in terms of earlier terms, together with initial values."
+    ],
+    [
+      "What recurrence describes Fibonacci numbers?",
+      "F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ for n≥2."
+    ],
+    [
+      "What is strong induction?",
+      "Prove a base case and show that assuming all earlier relevant cases implies the next case."
+    ],
+    [
+      "What does a≡b (mod m) mean for positive integer m?",
+      "m divides a−b."
+    ],
+    [
+      "What is the greatest common divisor of two integers?",
+      "Their largest positive common divisor, when not both zero."
+    ],
+    [
+      "What is the Euclidean algorithm step?",
+      "gcd(a,b)=gcd(b,a mod b), until b=0."
+    ],
+    [
+      "What is a prime number?",
+      "An integer greater than 1 with exactly two positive divisors, 1 and itself."
+    ],
+    [
+      "What is a simple graph?",
+      "An undirected graph without self-loops or multiple edges."
+    ],
+    [
+      "What is a complete graph Kₙ?",
+      "A simple graph with an edge between every distinct pair of vertices."
+    ],
+    [
+      "What is a connected graph?",
+      "An undirected graph where every pair of vertices is joined by a path."
+    ],
+    [
+      "What is a bipartite graph?",
+      "Its vertices split into two disjoint sets with all edges running between the sets."
+    ],
+    [
+      "What is an Euler circuit?",
+      "A closed walk using every edge exactly once."
+    ],
+    [
+      "What is a Hamiltonian cycle?",
+      "A cycle visiting every vertex exactly once before returning to its start."
+    ],
+    [
+      "What does breadth-first search use to explore vertices?",
+      "A queue, exploring vertices by distance from the source in an unweighted graph."
+    ],
+    [
+      "What does depth-first search use conceptually?",
+      "A stack or recursion, exploring one branch before backtracking."
+    ],
+    [
+      "What does f(n)=O(g(n)) formally mean?",
+      "For sufficiently large n, |f(n)|≤C|g(n)| for some fixed C>0."
+    ],
+    [
+      "What does Θ(g(n)) describe for a nonnegative complexity function?",
+      "An asymptotically tight bound, with positive upper and lower constant multiples of g(n)."
+    ],
+    [
+      "What is the time complexity of binary search on a sorted random-access array?",
+      "O(log n)."
+    ],
+    [
+      "If p=F and q=T, evaluate (p→q) ∧ (q→p).",
+      "F; the conjunction is equivalent to p↔q."
+    ],
+    [
+      "If p=T and q=F, evaluate (p→q) ∧ (q→p).",
+      "F; the conjunction is equivalent to p↔q."
+    ],
+    [
+      "If p=F and q=F, evaluate (p→q) ∧ (q→p).",
+      "T; the conjunction is equivalent to p↔q."
+    ],
+    [
+      "How many subsets of a 4-element set contain one specified element?",
+      "2^3=8; the other elements may each be included or excluded."
+    ],
+    [
+      "How many subsets of a 5-element set contain one specified element?",
+      "2^4=16; the other elements may each be included or excluded."
+    ],
+    [
+      "How many subsets of a 6-element set contain one specified element?",
+      "2^5=32; the other elements may each be included or excluded."
+    ],
+    [
+      "If |A|=20, |B|=15, |A∩B|=6, find |A∪B|.",
+      "20+15−6=29."
+    ],
+    [
+      "If |A|=14, |B|=18, |A∩B|=9, find |A∪B|.",
+      "14+18−9=23."
+    ],
+    [
+      "If |A|=32, |B|=24, |A∩B|=11, find |A∪B|.",
+      "32+24−11=45."
+    ],
+    [
+      "How many unordered committees of 2 people can be chosen from 7?",
+      "C(7,2)=21."
+    ],
+    [
+      "How many unordered committees of 3 people can be chosen from 8?",
+      "C(8,3)=56."
+    ],
+    [
+      "How many unordered committees of 4 people can be chosen from 10?",
+      "C(10,4)=210."
+    ],
+    [
+      "In how many ways can 2 distinct ordered positions be filled from 6 people without repeats?",
+      "P(6,2)=30."
+    ],
+    [
+      "In how many ways can 3 distinct ordered positions be filled from 7 people without repeats?",
+      "P(7,3)=210."
+    ],
+    [
+      "In how many ways can 4 distinct ordered positions be filled from 9 people without repeats?",
+      "P(9,4)=3024."
+    ],
+    [
+      "Use the Euclidean algorithm to find gcd(84,30).",
+      "84 mod 30=24, 30 mod 24=6, 24 mod 6=0. gcd=6."
+    ],
+    [
+      "Use the Euclidean algorithm to find gcd(105,45).",
+      "105 mod 45=15, 45 mod 15=0. gcd=15."
+    ],
+    [
+      "Use the Euclidean algorithm to find gcd(132,84).",
+      "132 mod 84=48, 84 mod 48=36, 48 mod 36=12, 36 mod 12=0. gcd=12."
+    ],
+    [
+      "Find the least nonnegative residue of 29 modulo 6.",
+      "5, the unique equivalent integer in 0 through 5."
+    ],
+    [
+      "Find the least nonnegative residue of -17 modulo 5.",
+      "3, the unique equivalent integer in 0 through 4."
+    ],
+    [
+      "Find the least nonnegative residue of 73 modulo 9.",
+      "1, the unique equivalent integer in 0 through 8."
+    ],
+    [
+      "How many edges are in a complete undirected graph K_5?",
+      "5(5−1)/2=10."
+    ],
+    [
+      "How many edges are in a complete undirected graph K_7?",
+      "7(7−1)/2=21."
+    ],
+    [
+      "How many edges are in a complete undirected graph K_9?",
+      "9(9−1)/2=36."
+    ],
+    [
+      "If 25 objects are distributed among 4 boxes, what minimum occupancy is guaranteed for at least one box?",
+      "ceil(25/4)=7, by the generalized pigeonhole principle."
+    ],
+    [
+      "If 37 objects are distributed among 6 boxes, what minimum occupancy is guaranteed for at least one box?",
+      "ceil(37/6)=7, by the generalized pigeonhole principle."
+    ],
+    [
+      "If 101 objects are distributed among 10 boxes, what minimum occupancy is guaranteed for at least one box?",
+      "ceil(101/10)=11, by the generalized pigeonhole principle."
+    ],
+    [
+      "How many pairs belong to A×B when |A|=3 and |B|=4?",
+      "3×4=12."
+    ],
+    [
+      "How many pairs belong to A×B when |A|=5 and |B|=6?",
+      "5×6=30."
+    ],
+    [
+      "How many pairs belong to A×B when |A|=8 and |B|=2?",
+      "8×2=16."
+    ]
+  ],
+  "Digital Electronics — Practice Set 2": [
+    [
+      "Why are digital voltage levels specified as ranges rather than exact voltages?",
+      "Real signals vary with noise and tolerances; valid input/output ranges allow reliable logic interpretation."
+    ],
+    [
+      "What is noise margin?",
+      "The guaranteed voltage separation between valid output levels and input thresholds, measured separately for high and low."
+    ],
+    [
+      "What is fan-out?",
+      "The number of compatible gate inputs an output can reliably drive under specified load and timing conditions."
+    ],
+    [
+      "What does a tri-state buffer's high-impedance state do?",
+      "Effectively disconnects the output from the bus so another device can drive it."
+    ],
+    [
+      "Why should ordinary digital outputs not be tied together?",
+      "Conflicting driven values can cause excessive current; use proper bus-sharing circuits."
+    ],
+    [
+      "What is BCD?",
+      "Binary-coded decimal, representing each decimal digit separately, commonly with four bits."
+    ],
+    [
+      "What BCD code represents decimal 59?",
+      "0101 1001."
+    ],
+    [
+      "What is Gray code's key property?",
+      "Consecutive codewords differ in exactly one bit."
+    ],
+    [
+      "Why is Gray code useful for position encoders?",
+      "Only one bit changes between adjacent positions, reducing ambiguity during transitions."
+    ],
+    [
+      "What does zero extension do to an unsigned binary number?",
+      "Adds leading zero bits without changing its numeric value."
+    ],
+    [
+      "How is a signed two's-complement value sign-extended?",
+      "Copy its most significant bit into every new higher-order bit."
+    ],
+    [
+      "When does signed two's-complement addition overflow?",
+      "When same-sign operands produce a result with the opposite sign."
+    ],
+    [
+      "What is the difference between arithmetic and logical right shifts?",
+      "Arithmetic right shift copies the sign bit; logical right shift inserts zeros."
+    ],
+    [
+      "What is the Boolean expression for a two-input XOR using AND, OR and NOT?",
+      "A·¬B + ¬A·B."
+    ],
+    [
+      "What is the carry output of a full adder?",
+      "Cout=AB+ACin+BCin."
+    ],
+    [
+      "What is the sum output of a full adder?",
+      "S=A⊕B⊕Cin."
+    ],
+    [
+      "How can an XOR gate conditionally invert a bit A?",
+      "A⊕C equals A when C=0 and ¬A when C=1."
+    ],
+    [
+      "Why is a ripple-carry adder slower for larger word sizes?",
+      "Each carry may need to propagate through successive stages."
+    ],
+    [
+      "What is the purpose of a carry-lookahead adder?",
+      "Uses generate/propagate logic to compute carries faster than sequential carry propagation."
+    ],
+    [
+      "What does a priority encoder resolve?",
+      "Which active input has priority when more than one input is asserted."
+    ],
+    [
+      "What is a multiplexer expression for inputs D0,D1 and select S?",
+      "Y=¬S·D0+S·D1."
+    ],
+    [
+      "What is a combinational logic hazard?",
+      "An unwanted transient output caused by different path delays."
+    ],
+    [
+      "What does a don't-care condition mean in Boolean minimization?",
+      "The output is not specified for that input combination, so either value may simplify the circuit."
+    ],
+    [
+      "Why are K-map row and column labels in Gray-code order?",
+      "Adjacent cells must differ by only one variable to simplify terms."
+    ],
+    [
+      "What is setup time for a flip-flop?",
+      "The minimum time its input must be stable before the sampling clock edge."
+    ],
+    [
+      "What is hold time?",
+      "The minimum time a sampled input must remain stable after the clock edge."
+    ],
+    [
+      "What is metastability?",
+      "A temporary uncertain internal state that can occur when timing requirements are violated."
+    ],
+    [
+      "Why synchronize asynchronous signals before using them in a synchronous design?",
+      "To reduce the probability that metastability propagates into the receiving logic."
+    ],
+    [
+      "What is a synchronous reset?",
+      "A reset applied when the relevant clock edge occurs."
+    ],
+    [
+      "What is an asynchronous reset?",
+      "A reset that can take effect without waiting for a clock edge."
+    ],
+    [
+      "What is the invalid input combination of an active-high NOR SR latch?",
+      "S=R=1; both outputs are forced low and release may be uncertain."
+    ],
+    [
+      "What is a shift register used for?",
+      "Moving stored bits between stages on clock events, such as serial/parallel conversion."
+    ],
+    [
+      "What does a modulus-N counter do?",
+      "Cycles through N distinct states before repeating."
+    ],
+    [
+      "What is the difference between a Moore and a Mealy machine?",
+      "Moore outputs depend on state; Mealy outputs may also depend on current inputs."
+    ],
+    [
+      "What does a clock enable do?",
+      "Controls whether a synchronous register updates on a sampling edge."
+    ],
+    [
+      "Convert decimal 45 to unsigned binary.",
+      "101101₂."
+    ],
+    [
+      "Convert decimal 86 to unsigned binary.",
+      "1010110₂."
+    ],
+    [
+      "Convert decimal 173 to unsigned binary.",
+      "10101101₂."
+    ],
+    [
+      "Convert hexadecimal 2A to decimal.",
+      "42."
+    ],
+    [
+      "Convert hexadecimal 77 to decimal.",
+      "119."
+    ],
+    [
+      "Convert hexadecimal CB to decimal.",
+      "203."
+    ],
+    [
+      "Encode -12 as an 8-bit two’s-complement number.",
+      "11110100; encode 256+(-12)=244."
+    ],
+    [
+      "Encode -26 as an 8-bit two’s-complement number.",
+      "11100110; encode 256+(-26)=230."
+    ],
+    [
+      "Encode -91 as an 8-bit two’s-complement number.",
+      "10100101; encode 256+(-91)=165."
+    ],
+    [
+      "Add binary 1001 and 110 (unlimited bit width).",
+      "1111₂, equivalent to decimal 15."
+    ],
+    [
+      "Add binary 1101 and 1011 (unlimited bit width).",
+      "11000₂, equivalent to decimal 24."
+    ],
+    [
+      "Add binary 10110 and 10001 (unlimited bit width).",
+      "100111₂, equivalent to decimal 39."
+    ],
+    [
+      "Add 100 and 60 with 8-bit two’s-complement arithmetic. Does signed overflow occur?",
+      "Low 8 bits: 10100000 (interpreted as -96); signed overflow: yes."
+    ],
+    [
+      "Add -90 and -50 with 8-bit two’s-complement arithmetic. Does signed overflow occur?",
+      "Low 8 bits: 01110100 (interpreted as 116); signed overflow: yes."
+    ],
+    [
+      "Add 75 and -30 with 8-bit two’s-complement arithmetic. Does signed overflow occur?",
+      "Low 8 bits: 00101101 (interpreted as 45); signed overflow: no."
+    ],
+    [
+      "How many select lines does a 8-to-1 multiplexer require?",
+      "log₂(8)=3."
+    ],
+    [
+      "How many select lines does a 16-to-1 multiplexer require?",
+      "log₂(16)=4."
+    ],
+    [
+      "How many select lines does a 32-to-1 multiplexer require?",
+      "log₂(32)=5."
+    ],
+    [
+      "How many distinct states can an ideal 3-bit binary counter encode?",
+      "2^3=8."
+    ],
+    [
+      "How many distinct states can an ideal 5-bit binary counter encode?",
+      "2^5=32."
+    ],
+    [
+      "How many distinct states can an ideal 6-bit binary counter encode?",
+      "2^6=64."
+    ],
+    [
+      "Find the clock period of a 2 MHz clock.",
+      "T=1/f=500 ns."
+    ],
+    [
+      "Find the clock period of a 5 MHz clock.",
+      "T=1/f=200 ns."
+    ],
+    [
+      "Find the clock period of a 20 MHz clock.",
+      "T=1/f=50 ns."
+    ],
+    [
+      "For half-adder inputs A=0, B=1, find Sum and Carry.",
+      "Sum=1, Carry=0."
+    ],
+    [
+      "For half-adder inputs A=1, B=1, find Sum and Carry.",
+      "Sum=0, Carry=1."
+    ],
+    [
+      "For half-adder inputs A=1, B=0, find Sum and Carry.",
+      "Sum=1, Carry=0."
+    ],
+    [
+      "An ideal JK flip-flop has Q=0, J=1, K=0. Find Q after its active edge.",
+      "Q_next=1."
+    ],
+    [
+      "An ideal JK flip-flop has Q=1, J=0, K=1. Find Q after its active edge.",
+      "Q_next=0."
+    ],
+    [
+      "An ideal JK flip-flop has Q=0, J=1, K=1. Find Q after its active edge.",
+      "Q_next=1."
+    ]
+  ],
+  "Analog Electronics — Practice Set 2": [
+    [
+      "What is the difference between drift and diffusion currents in semiconductors?",
+      "Drift is caused by an electric field; diffusion is caused by a carrier concentration gradient."
+    ],
+    [
+      "What is electron-hole recombination?",
+      "An electron fills a hole, removing both as mobile charge carriers."
+    ],
+    [
+      "What is the mass-action law for a semiconductor at thermal equilibrium?",
+      "np=nᵢ², where n and p are electron and hole concentrations."
+    ],
+    [
+      "What happens to intrinsic carrier concentration as temperature increases?",
+      "It generally rises strongly as more carriers are thermally generated."
+    ],
+    [
+      "What is the Fermi level?",
+      "An energy parameter describing the electron occupation probability at thermal equilibrium."
+    ],
+    [
+      "What creates junction capacitance in a reverse-biased PN junction?",
+      "Separated ionized charges on each side of its depletion region."
+    ],
+    [
+      "What is diffusion capacitance in a forward-biased diode?",
+      "Incremental capacitance associated with stored injected minority carriers."
+    ],
+    [
+      "How does a Schottky diode differ structurally from a PN junction diode?",
+      "It uses a metal-semiconductor junction and is generally a majority-carrier device."
+    ],
+    [
+      "What distinguishes Zener and avalanche breakdown mechanisms?",
+      "Zener breakdown is predominantly tunneling; avalanche involves impact ionization."
+    ],
+    [
+      "Why is a resistor used in series with an LED?",
+      "To limit forward current and prevent device damage."
+    ],
+    [
+      "What is peak inverse voltage (PIV) in a rectifier?",
+      "The maximum reverse voltage a diode experiences in operation."
+    ],
+    [
+      "What is the approximate peak output of a bridge rectifier with a 10 V peak input and two 0.7 V conducting diodes?",
+      "10−1.4=8.6 V under the constant-drop model."
+    ],
+    [
+      "How does increasing load current affect ripple with a fixed smoothing capacitor?",
+      "Ripple usually increases because the capacitor discharges faster between charging peaks."
+    ],
+    [
+      "What is the approximate small-ripple relation for a capacitor-input rectifier?",
+      "ΔV≈I_load/(f_ripple C)."
+    ],
+    [
+      "What does Kirchhoff's current law state?",
+      "The algebraic sum of currents entering or leaving a node is zero."
+    ],
+    [
+      "What does Kirchhoff's voltage law state in a lumped circuit without unmodeled induced EMF?",
+      "The algebraic sum of voltages around a closed loop is zero."
+    ],
+    [
+      "What is a Thévenin equivalent circuit?",
+      "An ideal voltage source Vth in series with an equivalent resistance Rth at a pair of terminals."
+    ],
+    [
+      "What is a Norton equivalent circuit?",
+      "An ideal current source In in parallel with resistance Rn at a pair of terminals."
+    ],
+    [
+      "What is BJT common-base current gain α?",
+      "α=I_C/I_E in the usual forward-active current-gain model."
+    ],
+    [
+      "How are α and β related in the forward-active BJT model?",
+      "α=β/(β+1), and β=α/(1−α)."
+    ],
+    [
+      "What is the Early effect in a BJT?",
+      "Base-width modulation that causes collector current to depend on collector-emitter voltage in the active region."
+    ],
+    [
+      "What is thermal runaway in a transistor?",
+      "A reinforcing rise in temperature and dissipation that can lead to failure without suitable stabilization."
+    ],
+    [
+      "Why use a voltage-divider bias with an emitter resistor?",
+      "To make the DC operating point less sensitive to transistor gain and temperature changes."
+    ],
+    [
+      "What is the purpose of an emitter bypass capacitor?",
+      "Reduces AC emitter degeneration over a frequency range while retaining DC bias stabilization."
+    ],
+    [
+      "Why are coupling capacitors used between amplifier stages?",
+      "Pass AC signals while blocking DC bias differences."
+    ],
+    [
+      "What is BJT small-signal transconductance approximately?",
+      "g_m=I_C/V_T in forward-active operation."
+    ],
+    [
+      "What is the input resistance rπ in the hybrid-π BJT model?",
+      "rπ≈β/g_m."
+    ],
+    [
+      "Why does a transistor amplifier clip?",
+      "The signal drives it beyond its usable active-region or supply-voltage limits."
+    ],
+    [
+      "What is a MOSFET?",
+      "A field-effect transistor controlled by a gate electric field, usually with a very high DC gate resistance."
+    ],
+    [
+      "What does enhancement-mode mean for an n-channel MOSFET?",
+      "A conducting channel must be induced by sufficient positive gate-to-source voltage."
+    ],
+    [
+      "What is the function of negative feedback in an amplifier?",
+      "Often stabilizes gain, reduces distortion and changes bandwidth and impedances, subject to circuit design."
+    ],
+    [
+      "What conditions support the ideal op-amp virtual-short approximation?",
+      "Stable negative feedback, unsaturated output, and operation within the usable frequency range."
+    ],
+    [
+      "What is an op-amp's common-mode rejection ratio (CMRR)?",
+      "The ratio of differential gain to common-mode gain, often expressed in dB."
+    ],
+    [
+      "What is a comparator used for?",
+      "Produces a binary-like output indicating which of two input voltages is greater."
+    ],
+    [
+      "What does hysteresis achieve in a Schmitt trigger?",
+      "Uses different rising and falling switching thresholds to reduce noise-induced toggling."
+    ],
+    [
+      "A 2.0 V LED is connected in series with 470 Ω across 9 V DC. Estimate current.",
+      "I=(9−2.0)/470≈14.9 mA (constant-drop model)."
+    ],
+    [
+      "A 2.0 V LED is connected in series with 220 Ω across 5 V DC. Estimate current.",
+      "I=(5−2.0)/220≈13.6 mA (constant-drop model)."
+    ],
+    [
+      "A 2.0 V LED is connected in series with 1000 Ω across 12 V DC. Estimate current.",
+      "I=(12−2.0)/1000≈10 mA (constant-drop model)."
+    ],
+    [
+      "An unloaded divider has V_in=12 V, upper R=2000 Ω, lower R=1000 Ω. Find output to ground.",
+      "Vout=12×1000/(2000+1000)=4 V."
+    ],
+    [
+      "An unloaded divider has V_in=10 V, upper R=3300 Ω, lower R=2200 Ω. Find output to ground.",
+      "Vout=10×2200/(3300+2200)=4 V."
+    ],
+    [
+      "An unloaded divider has V_in=5 V, upper R=1000 Ω, lower R=1000 Ω. Find output to ground.",
+      "Vout=5×1000/(1000+1000)=2.5 V."
+    ],
+    [
+      "For a forward-active BJT with β=80, I_B=25 μA, estimate I_C and I_E.",
+      "I_C=2 mA; I_E=(β+1)I_B=2.025 mA."
+    ],
+    [
+      "For a forward-active BJT with β=120, I_B=15 μA, estimate I_C and I_E.",
+      "I_C=1.8 mA; I_E=(β+1)I_B=1.815 mA."
+    ],
+    [
+      "For a forward-active BJT with β=150, I_B=30 μA, estimate I_C and I_E.",
+      "I_C=4.5 mA; I_E=(β+1)I_B=4.53 mA."
+    ],
+    [
+      "A low-side NPN switch drives a 1000 Ω collector resistor from 5 V. If saturated at V_CE=0.2 V, estimate I_C.",
+      "(5−0.2)/1000≈4.8 mA; assumes adequate base drive."
+    ],
+    [
+      "A low-side NPN switch drives a 2200 Ω collector resistor from 9 V. If saturated at V_CE=0.2 V, estimate I_C.",
+      "(9−0.2)/2200≈4 mA; assumes adequate base drive."
+    ],
+    [
+      "A low-side NPN switch drives a 3300 Ω collector resistor from 12 V. If saturated at V_CE=0.2 V, estimate I_C.",
+      "(12−0.2)/3300≈3.58 mA; assumes adequate base drive."
+    ],
+    [
+      "An ideal inverting op-amp has R_in=1000 Ω and R_f=4700 Ω. Find closed-loop voltage gain.",
+      "A_v=−R_f/R_in≈-4.7 V/V (linear negative-feedback operation)."
+    ],
+    [
+      "An ideal inverting op-amp has R_in=2200 Ω and R_f=10000 Ω. Find closed-loop voltage gain.",
+      "A_v=−R_f/R_in≈-4.55 V/V (linear negative-feedback operation)."
+    ],
+    [
+      "An ideal inverting op-amp has R_in=10000 Ω and R_f=100000 Ω. Find closed-loop voltage gain.",
+      "A_v=−R_f/R_in≈-10 V/V (linear negative-feedback operation)."
+    ],
+    [
+      "An ideal non-inverting op-amp has R_g=1000 Ω to ground, R_f=9000 Ω feedback. Find voltage gain.",
+      "1+R_f/R_g=10 V/V (assuming unsaturated operation)."
+    ],
+    [
+      "An ideal non-inverting op-amp has R_g=2200 Ω to ground, R_f=6600 Ω feedback. Find voltage gain.",
+      "1+R_f/R_g=4 V/V (assuming unsaturated operation)."
+    ],
+    [
+      "An ideal non-inverting op-amp has R_g=4700 Ω to ground, R_f=4700 Ω feedback. Find voltage gain.",
+      "1+R_f/R_g=2 V/V (assuming unsaturated operation)."
+    ],
+    [
+      "Calculate the −3 dB cutoff of a first-order RC low-pass with R=1000 Ω, C=100 nF.",
+      "f_c=1/(2πRC)≈1592 Hz."
+    ],
+    [
+      "Calculate the −3 dB cutoff of a first-order RC low-pass with R=4700 Ω, C=10 nF.",
+      "f_c=1/(2πRC)≈3386 Hz."
+    ],
+    [
+      "Calculate the −3 dB cutoff of a first-order RC low-pass with R=10000 Ω, C=1000 nF.",
+      "f_c=1/(2πRC)≈15.92 Hz."
+    ],
+    [
+      "Estimate capacitor-filter ripple with I_load=10 mA, ripple frequency=100 Hz and C=1000 μF.",
+      "ΔV≈I/(fC)≈0.1 V peak-to-peak under the small-ripple approximation."
+    ],
+    [
+      "Estimate capacitor-filter ripple with I_load=20 mA, ripple frequency=120 Hz and C=470 μF.",
+      "ΔV≈I/(fC)≈0.355 V peak-to-peak under the small-ripple approximation."
+    ],
+    [
+      "Estimate capacitor-filter ripple with I_load=5 mA, ripple frequency=100 Hz and C=220 μF.",
+      "ΔV≈I/(fC)≈0.227 V peak-to-peak under the small-ripple approximation."
+    ],
+    [
+      "Estimate BJT g_m at I_C=0.5 mA and V_T=26 mV.",
+      "g_m≈I_C/V_T=19.2 mS."
+    ],
+    [
+      "Estimate BJT g_m at I_C=1 mA and V_T=26 mV.",
+      "g_m≈I_C/V_T=38.5 mS."
+    ],
+    [
+      "Estimate BJT g_m at I_C=2 mA and V_T=26 mV.",
+      "g_m≈I_C/V_T=76.9 mS."
+    ],
+    [
+      "A resistive load carries 20 mA with 3 V across it. Find its dissipated power.",
+      "P=VI=60 mW."
+    ],
+    [
+      "A resistive load carries 15 mA with 6 V across it. Find its dissipated power.",
+      "P=VI=90 mW."
+    ],
+    [
+      "A resistive load carries 10 mA with 9 V across it. Find its dissipated power.",
+      "P=VI=90 mW."
+    ]
+  ],
+  "Python Programming — Practice Set 2": [
+    [
+      "What is the difference between mutability and immutability?",
+      "Mutable objects can change in place; immutable objects cannot."
+    ],
+    [
+      "Which of list, tuple, dict and set are mutable?",
+      "list, dict and set are mutable; tuple is immutable (its contents may reference mutable objects)."
+    ],
+    [
+      "If a=[1,2]; b=a; b.append(3), what is a?",
+      "[1,2,3], because a and b refer to the same list."
+    ],
+    [
+      "How can you make a shallow copy of a list named a?",
+      "a.copy() or a[:]."
+    ],
+    [
+      "What is a shallow copy's limitation with nested mutable objects?",
+      "The outer container is new, but nested objects are shared."
+    ],
+    [
+      "What does a deep copy attempt to do?",
+      "Recursively copies contained objects, avoiding shared mutable subobjects where possible."
+    ],
+    [
+      "What does enumerate(items) yield?",
+      "Pairs of index and item, starting at index 0 by default."
+    ],
+    [
+      "What does zip(a,b) yield by default?",
+      "Pairs of corresponding elements, stopping at the shortest iterable."
+    ],
+    [
+      "What is iterable unpacking?",
+      "Assigning values from an iterable to multiple targets, such as x,y=(2,3)."
+    ],
+    [
+      "What does *rest capture in first,*rest=[1,2,3]?",
+      "[2,3], the remaining items as a list."
+    ],
+    [
+      "How do you specify a default parameter in a function?",
+      "For example, def greet(name=\"friend\"): ..."
+    ],
+    [
+      "Why avoid a mutable default argument such as def f(items=[])?",
+      "It is evaluated once when the function is defined and shared across calls."
+    ],
+    [
+      "What do *args and **kwargs collect in function definitions?",
+      "Extra positional arguments as a tuple and extra keyword arguments as a dict."
+    ],
+    [
+      "What is Python's LEGB name lookup order?",
+      "Local, Enclosing, Global, Builtins."
+    ],
+    [
+      "What is a generator function?",
+      "A function containing yield that returns an iterator and produces values lazily."
+    ],
+    [
+      "What is the difference between yield and return in a generator?",
+      "yield suspends and can resume execution; return terminates the generator."
+    ],
+    [
+      "What does a dictionary comprehension look like?",
+      "{x: x*x for x in range(4)} maps each x to its square."
+    ],
+    [
+      "What is the difference between list.sort() and sorted(list)?",
+      "sort() modifies the list and returns None; sorted() returns a new sorted list."
+    ],
+    [
+      "What does sorted(records,key=lambda r:r[\"name\"]) do?",
+      "Returns records sorted by their name values."
+    ],
+    [
+      "Why use a set for membership tests?",
+      "It often provides average O(1) lookup for hashable elements."
+    ],
+    [
+      "What do a & b and a | b do for sets?",
+      "Compute intersection and union, respectively."
+    ],
+    [
+      "What happens when you access a missing key with d[key]?",
+      "A KeyError is raised."
+    ],
+    [
+      "What is an f-string?",
+      "A formatted string literal, for example f\"Total: {total:.2f}\"."
+    ],
+    [
+      "What does str.strip() remove by default?",
+      "Leading and trailing whitespace."
+    ],
+    [
+      "What does \",\".join([\"a\",\"b\",\"c\"]) return?",
+      "\"a,b,c\"."
+    ],
+    [
+      "What does \"cat,dog\".split(\",\") return?",
+      "[\"cat\",\"dog\"]."
+    ],
+    [
+      "Why catch a specific exception such as ValueError instead of a broad except?",
+      "Avoids hiding unexpected errors and handles the intended failure explicitly."
+    ],
+    [
+      "When does the else block of try/except/else execute?",
+      "If the try block finishes normally without raising an exception."
+    ],
+    [
+      "What is a context manager?",
+      "An object used with with to manage setup and cleanup of resources."
+    ],
+    [
+      "Why use if __name__ == \"__main__\":?",
+      "Runs entry-point code when a file is executed directly rather than imported as a module."
+    ],
+    [
+      "What is inheritance in Python classes?",
+      "A derived class can reuse and override behavior from a base class."
+    ],
+    [
+      "What does super() provide in a class method?",
+      "A proxy for accessing the next implementation in the method resolution order."
+    ],
+    [
+      "What is a @property used for?",
+      "Exposes a method as attribute-style access, often for computed or validated values."
+    ],
+    [
+      "What is the purpose of assert in Python?",
+      "Checks a development-time condition and raises AssertionError if false; it may be disabled with optimization."
+    ],
+    [
+      "What does json.loads(text) do?",
+      "Parses JSON text into corresponding Python objects."
+    ],
+    [
+      "What is [n*n for n in range(6) if n%2==1]?",
+      "[1, 9, 25]."
+    ],
+    [
+      "What is list(range(2,11,3))?",
+      "[2, 5, 8]."
+    ],
+    [
+      "What is \"recall\"[::-1]?",
+      "\"llacer\", the reversed string."
+    ],
+    [
+      "What is [1,2]+[3,4]?",
+      "[1, 2, 3, 4]."
+    ],
+    [
+      "What is {1,2,3} - {2,4}?",
+      "{1, 3}."
+    ],
+    [
+      "What does list(zip([\"x\",\"y\"],[7,8,9])) return?",
+      "[(\"x\", 7), (\"y\", 8)]."
+    ],
+    [
+      "What is sum(x for x in range(1,5))?",
+      "10."
+    ],
+    [
+      "What is bool([]), bool(\"0\") in Python?",
+      "False, True; an empty list is falsy but a nonempty string is truthy."
+    ],
+    [
+      "What does min([(\"a\",4),(\"b\",2)], key=lambda x:x[1]) return?",
+      "(\"b\", 2)."
+    ],
+    [
+      "What are divmod(23,5) and divmod(-7,3)?",
+      "(4, 3) and (−3, 2), using floor division."
+    ],
+    [
+      "Given d={\"a\":1}; d.update({\"a\":8,\"b\":2}), what is d?",
+      "{\"a\": 8, \"b\": 2}."
+    ],
+    [
+      "What is the result of any([False,0,\"yes\"])?",
+      "True; at least one element is truthy."
+    ],
+    [
+      "What is all([]) in Python?",
+      "True, because no element is falsy."
+    ],
+    [
+      "What is f\"{3.5:06.2f}\"?",
+      "\"003.50\"."
+    ],
+    [
+      "Given a=[1,2,3]; x=a.pop(1), what are x and a?",
+      "x=2, a=[1,3]."
+    ]
+  ],
+  "Web Development — Practice Set 2": [
+    [
+      "Why is a viewport meta tag important on mobile pages?",
+      "It tells mobile browsers to use the device width for layout rather than a wide virtual viewport."
+    ],
+    [
+      "Why should related form inputs have associated label elements?",
+      "Labels provide accessible names and enlarge the clickable area."
+    ],
+    [
+      "When should button type=\"button\" be used inside a form?",
+      "For controls that should not submit the form."
+    ],
+    [
+      "What is the role of the required attribute on form inputs?",
+      "Makes the browser require a value before normal form submission; server validation is still necessary."
+    ],
+    [
+      "How can you provide accessible state for an expanded navigation menu?",
+      "Use a button with aria-expanded and update the value as the menu opens/closes."
+    ],
+    [
+      "Why use a real button rather than a clickable div?",
+      "Buttons have built-in keyboard activation, semantics and focus behavior."
+    ],
+    [
+      "What does the defer attribute do on a classic external script?",
+      "Downloads it without blocking HTML parsing and executes it after parsing, before DOMContentLoaded."
+    ],
+    [
+      "What is CSS specificity?",
+      "A weighting system for selectors used to resolve conflicting declarations of comparable cascade priority."
+    ],
+    [
+      "Which selector is more specific: #menu or .menu?",
+      "#menu, an ID selector."
+    ],
+    [
+      "When do inherited CSS properties pass to children?",
+      "When the property is inherited by default or explicitly set to inherit, and no overriding value applies."
+    ],
+    [
+      "What does position: sticky do?",
+      "Behaves like relative positioning until a specified scroll threshold, then sticks within its containing scroll area."
+    ],
+    [
+      "Why use overflow-wrap: anywhere for long unbroken text?",
+      "Allows breaking long strings to prevent horizontal overflow."
+    ],
+    [
+      "What is the difference between display:none and visibility:hidden?",
+      "display:none removes layout participation; visibility:hidden hides the element but normally preserves its space."
+    ],
+    [
+      "What is the difference between rem and em units?",
+      "rem refers to the root font size; em generally refers to the element's font size (parent font size when defining font-size)."
+    ],
+    [
+      "How can CSS create columns that adapt to container width?",
+      "For example, grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr))."
+    ],
+    [
+      "What is prefers-reduced-motion useful for?",
+      "Respecting a user's operating-system preference to reduce animations."
+    ],
+    [
+      "What does :focus-visible target?",
+      "Elements with focus when the browser determines a visible focus indicator is appropriate."
+    ],
+    [
+      "What is event bubbling?",
+      "An event can propagate from its target up through ancestor elements."
+    ],
+    [
+      "What is event delegation?",
+      "Handling child events through an ancestor listener, often using event.target.closest()."
+    ],
+    [
+      "What does stopPropagation() do?",
+      "Stops further event propagation along the event path; it does not itself cancel default behavior."
+    ],
+    [
+      "What does Array.prototype.reduce() commonly do?",
+      "Accumulates array values into a single result using a callback."
+    ],
+    [
+      "What does the spread expression [...items] create?",
+      "A new array with the iterable's elements; object references inside remain shared."
+    ],
+    [
+      "What does object destructuring const {name, age}=user do?",
+      "Reads name and age properties into local variables."
+    ],
+    [
+      "What does optional chaining obj?.name return if obj is null or undefined?",
+      "undefined instead of throwing for the property access."
+    ],
+    [
+      "How does a ?? b differ from a || b?",
+      "?? uses b only for null/undefined; || also uses b for other falsy values."
+    ],
+    [
+      "Why are strings such as const url = https://example.com invalid JavaScript?",
+      "URL literals are not JavaScript syntax; enclose the URL in quotes."
+    ],
+    [
+      "What does a Promise represent?",
+      "The eventual result or failure of asynchronous work."
+    ],
+    [
+      "Why check response.ok after fetch()?",
+      "fetch generally fulfills even for HTTP error statuses; response.ok indicates a 2xx response."
+    ],
+    [
+      "What is the difference between sessionStorage and localStorage?",
+      "sessionStorage is scoped to a page session; localStorage typically persists across sessions for its origin."
+    ],
+    [
+      "Why should important data be backed up outside browser storage?",
+      "Browser storage can be cleared, disabled, unavailable or lost with the device/profile."
+    ],
+    [
+      "What is an origin on the web?",
+      "The combination of scheme, host and port."
+    ],
+    [
+      "What is CORS?",
+      "A browser-controlled mechanism for allowing specified cross-origin requests and response access."
+    ],
+    [
+      "What is HTTPS?",
+      "HTTP communicated over an encrypted, authenticated TLS connection."
+    ],
+    [
+      "What does HTTP 401 commonly indicate?",
+      "Authentication is missing or invalid."
+    ],
+    [
+      "What does HTTP 403 commonly indicate?",
+      "The server understands the request but refuses authorization."
+    ],
+    [
+      "What does HTTP 429 indicate?",
+      "Too many requests; the client has hit a rate limit."
+    ],
+    [
+      "What is REST's idea of a resource?",
+      "An identifiable abstraction accessed via a URI and representations through a uniform interface."
+    ],
+    [
+      "What is the difference between authentication and authorization?",
+      "Authentication verifies identity; authorization determines allowed operations."
+    ],
+    [
+      "Why is a password never appropriate in frontend JavaScript?",
+      "Frontend scripts are delivered to clients and can be inspected by anyone accessing the app."
+    ],
+    [
+      "What is SQL injection prevention's main principle?",
+      "Bind user data as parameters in queries instead of concatenating it into SQL syntax."
+    ],
+    [
+      "Why prefer textContent to innerHTML for plain user-provided text?",
+      "textContent treats input as text, avoiding unintended HTML parsing."
+    ],
+    [
+      "What does row-level security (RLS) control in a relational backend?",
+      "Which table rows a database role or user can read or mutate according to policies."
+    ],
+    [
+      "What is a database foreign key?",
+      "A constraint requiring a referenced value to exist in the referenced key, subject to null and configured rules."
+    ],
+    [
+      "Why store timestamps in a consistent timezone such as UTC?",
+      "Facilitates comparison and conversion while avoiding ambiguous local times."
+    ],
+    [
+      "What is a React component?",
+      "A reusable UI unit that describes what should render based on its props and state."
+    ],
+    [
+      "What is the difference between React props and state?",
+      "Props are input from a parent; state is data managed by the component's state mechanism."
+    ],
+    [
+      "Why use stable keys for items in React lists?",
+      "They help React match item identities across updates."
+    ],
+    [
+      "What is the purpose of a production build in a frontend project?",
+      "Produces deployable, typically bundled and optimized output from source files."
+    ],
+    [
+      "What does git status help you inspect?",
+      "The working tree and staging area, including tracked changes and untracked files."
+    ],
+    [
+      "What does a Git branch represent?",
+      "A movable reference to a commit, allowing separate lines of changes."
+    ]
+  ],
+  "Data Analysis — Practice Set 2": [
+    [
+      "What is a data dictionary?",
+      "Documentation of fields, types, meanings, units and permissible values."
+    ],
+    [
+      "What is a tidy dataset's usual structure?",
+      "Each variable is a column, each observation a row and each observational unit type a table."
+    ],
+    [
+      "What is sampling bias?",
+      "Systematic distortion caused by a sampling process that makes the sample unrepresentative of the target population."
+    ],
+    [
+      "What is selection bias?",
+      "Systematic differences caused by how observations are included or excluded."
+    ],
+    [
+      "What is a confounding variable?",
+      "A variable related to both the exposure/predictor and outcome that can distort their observed association."
+    ],
+    [
+      "What is a census?",
+      "An attempt to collect data from every member of a target population."
+    ],
+    [
+      "Why inspect units before combining columns or datasets?",
+      "Identical-looking numbers may measure different quantities or scales."
+    ],
+    [
+      "What is the difference between zero and missing data?",
+      "Zero is a recorded value; missing means the value is unavailable or unknown."
+    ],
+    [
+      "When is median more robust than mean?",
+      "When a distribution is strongly skewed or contains extreme values."
+    ],
+    [
+      "Why is a weighted mean useful?",
+      "It gives observations different contributions according to their weights, such as group sizes."
+    ],
+    [
+      "What does a z-score measure?",
+      "How many standard deviations an observation lies above or below the mean."
+    ],
+    [
+      "What is a percentile?",
+      "A value at or below which a specified proportion of observations lies, under a chosen convention."
+    ],
+    [
+      "What is standardization of a numerical variable?",
+      "Often subtracting the mean and dividing by the standard deviation."
+    ],
+    [
+      "What is min-max scaling?",
+      "Usually transforming x to (x−min)/(max−min) when max>min."
+    ],
+    [
+      "What is data leakage?",
+      "Information unavailable at prediction time improperly entering model training or evaluation."
+    ],
+    [
+      "Why use separate training and test sets?",
+      "To evaluate performance on data not used for fitting the model."
+    ],
+    [
+      "What is overfitting?",
+      "Learning training-specific noise or details that do not generalize well to new data."
+    ],
+    [
+      "What is precision for a positive class?",
+      "TP/(TP+FP), the fraction of predicted positives that are actually positive."
+    ],
+    [
+      "What is recall for a positive class?",
+      "TP/(TP+FN), the fraction of actual positives that were found."
+    ],
+    [
+      "What is model accuracy?",
+      "Number of correctly classified examples divided by total examples."
+    ],
+    [
+      "Why can accuracy be misleading with imbalanced classes?",
+      "Predicting the majority class can achieve high accuracy while failing the minority class."
+    ],
+    [
+      "What is mean absolute error (MAE)?",
+      "The average absolute difference between observed and predicted numerical values."
+    ],
+    [
+      "What does RMSE penalize more heavily than MAE?",
+      "Large prediction errors, because errors are squared before aggregation."
+    ],
+    [
+      "What does SQL HAVING filter?",
+      "Groups after grouping/aggregation, rather than individual source rows."
+    ],
+    [
+      "How does COUNT(column) differ from COUNT(*) in SQL?",
+      "COUNT(column) counts non-NULL values; COUNT(*) counts all rows."
+    ],
+    [
+      "What does ORDER BY sales DESC do?",
+      "Sorts results by sales from largest to smallest, subject to engine-specific null ordering."
+    ],
+    [
+      "What is a SQL window function?",
+      "Computes over related rows while retaining individual result rows, e.g. SUM(amount) OVER (PARTITION BY customer)."
+    ],
+    [
+      "What does DISTINCT do in SELECT DISTINCT city?",
+      "Returns unique city values among selected rows."
+    ],
+    [
+      "What does a Pandas df.shape return?",
+      "A tuple of row count and column count."
+    ],
+    [
+      "What is the difference between df.loc and df.iloc?",
+      "loc selects by labels (or masks); iloc selects by integer position."
+    ],
+    [
+      "What does df.drop_duplicates() do by default?",
+      "Returns a DataFrame with duplicate rows removed, keeping the first occurrence."
+    ],
+    [
+      "What does df.groupby(\"category\")[\"sales\"].sum() compute?",
+      "Total sales for each category."
+    ],
+    [
+      "When is a logarithmic chart axis useful?",
+      "For values spanning orders of magnitude or comparing multiplicative differences, with positive values for ordinary logs."
+    ],
+    [
+      "Why report sample size alongside averages?",
+      "It gives context about evidence volume and potential uncertainty."
+    ],
+    [
+      "What is a reproducible analysis?",
+      "A documented workflow that can be rerun with the same inputs, code and environment to obtain comparable results."
+    ],
+    [
+      "A student scores 60 on a 20% test and 80 on an 80% exam. What is the weighted score?",
+      "0.2×60+0.8×80=76."
+    ],
+    [
+      "Sales increase from GH₵400 to GH₵500. What is the percentage increase?",
+      "(500−400)/400×100=25%."
+    ],
+    [
+      "In a survey of 80 records, 12 ages are missing. What percentage is missing?",
+      "12/80×100=15%."
+    ],
+    [
+      "Find the population variance of 2,4,6.",
+      "Mean=4; [(−2)²+0²+2²]/3=8/3≈2.67."
+    ],
+    [
+      "If x=85, mean=70, standard deviation=10, find z.",
+      "z=(85−70)/10=1.5."
+    ],
+    [
+      "If minimum=20, maximum=100 and x=60, find min-max scaled x.",
+      "(60−20)/(100−20)=0.5."
+    ],
+    [
+      "A classifier has TP=36, FP=9, FN=4. Find precision and recall.",
+      "Precision=36/45=80%; recall=36/40=90%."
+    ],
+    [
+      "With 45 true positives, 35 true negatives, 10 false positives and 10 false negatives, find accuracy.",
+      "(45+35)/100=80%."
+    ],
+    [
+      "Actual values are 4,7,10 and predictions are 5,5,13. Find MAE.",
+      "(|4−5|+|7−5|+|10−13|)/3=2."
+    ],
+    [
+      "Actual and predicted differences are −2 and 4. Find RMSE.",
+      "√[(4+16)/2]=√10≈3.16."
+    ]
+  ]
+};
+
 function makeDeck(name, pairs) {
   return {
     id: uid(),
@@ -437,7 +2457,7 @@ function makeDeck(name, pairs) {
 
 export function starterData() {
   return {
-    decks: Object.entries(STARTER_CARDS).map(([name, pairs]) => makeDeck(name, pairs)),
+    decks: [...Object.entries(STARTER_CARDS), ...Object.entries(PRACTICE_CARDS)].map(([name, pairs]) => makeDeck(name, pairs)),
     selected: null,
     sessions: {},
     theme: "dark",
@@ -445,24 +2465,30 @@ export function starterData() {
   };
 }
 
-// Upgrade older visitors once, keeping their original deck and card IDs,
-// custom cards, theme preference, selection and study progress untouched.
-function upgradeStarterDecks(data) {
-  if ((data.starterVersion || 0) >= STARTER_VERSION) return data;
+// Add only new decks during upgrades; never overwrite a saved deck, card or session.
+function addDecks(data, collection, existingNameSuffix) {
   const names = new Set(data.decks.map(deck => deck.name.toLowerCase()));
-  for (const [subject, pairs] of Object.entries(STARTER_CARDS)) {
+  for (const [subject, pairs] of Object.entries(collection)) {
     let name = subject;
     if (names.has(name.toLowerCase())) {
-      name = subject + " — 50-card deck";
+      const base = subject + existingNameSuffix;
+      name = base;
       let suffix = 2;
-      while (names.has(name.toLowerCase())) {
-        name = subject + " — 50-card deck (" + suffix++ + ")";
-      }
+      while (names.has(name.toLowerCase())) name = base + " (" + suffix++ + ")";
     }
     data.decks.push(makeDeck(name, pairs));
     names.add(name.toLowerCase());
   }
-  data.starterVersion = STARTER_VERSION;
+}
+
+function upgradeStarterDecks(data) {
+  const version = data.starterVersion || 0;
+  if (version < 2) {
+    // Same behavior as the previous version: preserve older and custom decks.
+    addDecks(data, STARTER_CARDS, " — 50-card deck");
+  }
+  if (version < 3) addDecks(data, PRACTICE_CARDS, " — added");
+  if (version < STARTER_VERSION) data.starterVersion = STARTER_VERSION;
   return data;
 }
 
@@ -472,7 +2498,11 @@ export function loadData() {
     if (raw) {
       const data = JSON.parse(raw);
       if (Array.isArray(data.decks) && data.sessions && typeof data.sessions === "object") {
-        return upgradeStarterDecks(data);
+        const previousVersion = data.starterVersion || 0;
+        const upgraded = upgradeStarterDecks(data);
+        // Persist the migration immediately so new IDs are stable on reload.
+        if (previousVersion < STARTER_VERSION) saveData(upgraded);
+        return upgraded;
       }
     }
   } catch { /* Storage may be disabled or corrupted. */ }
